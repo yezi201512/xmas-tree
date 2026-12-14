@@ -2,7 +2,7 @@
 
 一个朋友之间的默契小游戏：种一棵光秃秃的圣诞树，回答十几道关于自己的小问题，把链接发给朋友。朋友来猜你的答案，猜对越多，装饰就能挂得越高。
 
-[English](#english) · [部署](#部署) · [配置](#配置) · [本地开发](#本地开发) · [接口](docs/API.md)
+[English](README.en.md) · [部署](#部署) · [配置](#配置) · [本地开发](#本地开发) · [接口](docs/API.md)
 
 <p>
   <img src="docs/images/home.png" width="300" alt="首页">
@@ -113,23 +113,3 @@ npm test             # 构建并运行接口测试
 - 背景音乐《O Tannenbaum》和《We Wish You a Merry Christmas》是公有领域的传统曲调，由代码用八音盒音色现场合成，不包含任何录音文件。
 - 字体 [ZCOOL KuaiLe](https://fonts.google.com/specimen/ZCOOL+KuaiLe) 和 [Noto Sans SC](https://fonts.google.com/noto/specimen/Noto+Sans+SC) 由 Google Fonts 提供（SIL Open Font License）。
 
----
-
-## English
-
-**Deck the Tree (挂满这棵树)** is a small friendship quiz for the holidays. You plant a bare Christmas tree and answer a dozen questions about yourself, then share the link. Friends guess your answers in 10 two-choice rounds: the more they get right, the higher up the tree they can hang an ornament (and a perfect score lets them sign the star on top). The interface is in Simplified Chinese.
-
-- **Frontend**: one self-contained HTML file (`src/index.html`), vanilla JS + SVG, no build step and no dependencies. Open it directly in a browser to play in local preview mode.
-- **Backend**: a Cloudflare Worker (`src/worker.js`) with a D1 database. Answers are checked on the server, so the page never sees them. Tables are created automatically on first request.
-- **Build**: `npm run build` inlines the page, the slot table and the preview image into a single deployable `dist/worker.js`.
-
-```bash
-npm install
-npm run dev      # local server at http://localhost:8787 with a local D1 database
-npm test         # API tests against the local Workers runtime
-npm run deploy   # after setting database_id in wrangler.toml
-```
-
-You can also deploy without the CLI: create a D1 database and a Worker in the Cloudflare dashboard, bind the database as `DB`, and paste `dist/worker.js` into the editor. Optional site settings (`CONTACT_EMAIL`, `WECHAT_ID`, `ADSENSE_PUB`, `SITE_URL`, `CANON_HOST`) are read from environment variables; see the [configuration table](#配置) above. The API is described in [docs/API.md](docs/API.md).
-
-Released under the [MIT License](LICENSE).
