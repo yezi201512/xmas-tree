@@ -1,0 +1,6 @@
+# 复制成 .dev.vars 后在本地开发（npm run dev）时生效。全部可选，留空就不显示。
+CONTACT_EMAIL=
+WECHAT_ID=
+ADSENSE_PUB=
+SITE_URL=
+CANON_HOST=

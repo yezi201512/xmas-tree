@@ -1,0 +1,21 @@
+{
+  "name": "xmas-tree",
+  "version": "1.0.0",
+  "description": "挂满这棵树 — a Christmas-tree friendship quiz: friends who guess your answers get to hang ornaments on your tree. Runs on Cloudflare Workers + D1.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs && node --check dist/worker.js",
+    "dev": "node scripts/build.mjs && wrangler dev",
+    "deploy": "node scripts/build.mjs && wrangler deploy",
+    "test": "node scripts/build.mjs && node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  }
+}

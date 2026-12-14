@@ -1,0 +1,21 @@
+# Cloudflare Worker 配置。用命令行部署时用到（npm run deploy）；在控制台里粘贴部署的话用不到这个文件。
+name = "xmas-tree"
+main = "dist/worker.js"
+compatibility_date = "2025-11-01"
+
+# 部署时保留在 Cloudflare 控制台里设置的变量（联系方式、广告编号等），不被这个文件覆盖
+keep_vars = true
+
+[[d1_databases]]
+binding = "DB"                 # 变量名必须是 DB
+database_name = "xmas-tree"
+database_id = "00000000-0000-0000-0000-000000000000"   # 换成你自己的：npx wrangler d1 create xmas-tree
+
+# 站点配置，全部可选。推荐在 Cloudflare 控制台 → 这个 Worker → Settings → Variables and Secrets 里设置，
+# 这样个人信息不会进到代码仓库里。本地开发可以写在 .dev.vars 里（已被 .gitignore 忽略），格式见 .dev.vars.example。
+# [vars]
+# CONTACT_EMAIL = "you@example.com"
+# WECHAT_ID     = ""
+# ADSENSE_PUB   = "ca-pub-0000000000000000"
+# SITE_URL      = "https://tree.example.com"
+# CANON_HOST    = "tree.example.com"
